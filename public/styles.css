@@ -83,7 +83,8 @@ button:focus-visible, input:focus-visible, a:focus-visible {
   margin-top: 2px;
   text-transform: uppercase;
 }
-.topbar-right { display: flex; align-items: center; gap: 19px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.reset-button { min-height: 32px; padding: 6px 9px; font: 10px var(--mono); white-space: nowrap; }
 .privacy-pill, .local-pill {
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -409,6 +410,7 @@ h1 {
 @media (max-width: 760px) {
   .topbar { height: 66px; padding-inline: 18px; }
   .topbar-note { display: none; }
+  .reset-button { font-size: 9px; padding: 6px 7px; }
   .workspace { padding: 26px 18px 42px; }
   .page-heading { display: block; margin-bottom: 21px; }
   .session-meta { margin-top: 17px; }
@@ -432,6 +434,7 @@ h1 {
 }
 @media (max-width: 480px) {
   .privacy-pill { font-size: 9px; padding: 6px 8px; }
+  .privacy-pill { display: none; }
   .brand-name { font-size: 12px; }
   .brand-subtitle { font-size: 8px; }
   .step { padding: 10px 7px; gap: 6px; }

@@ -434,6 +434,16 @@
     renderIndex();
     setStage("audit");
   });
+  $("#reset-session").addEventListener("click", () => {
+    const confirmed = window.confirm("Start a new check? This will erase the saved answers and browser diagnostics for this app in this browser.");
+    if (!confirmed) return;
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+      window.location.reload();
+    } catch (_) {
+      showToast("The saved session could not be cleared in this browser.");
+    }
+  });
 
   restore();
   if (state.device) setDevice(state.device);
