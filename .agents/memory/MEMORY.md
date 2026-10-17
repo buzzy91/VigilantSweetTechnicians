@@ -1,2 +1,3 @@
 - [AuraRiseDefence demo scope](aurarise-demo-scope.md) — Step 2 forensics are illustrative; keep the browser-only limitation explicit.
 - [Clerk proxy dependency choice](clerk-proxy-dependencies.md) — avoid reintroducing vulnerable glob parsing through the standard proxy wrapper.
+- [Publishing runtime boundary](publishing-runtime-boundary.md) — workspace smoke tests do not validate deployed file inclusion or startup hooks.

@@ -45,5 +45,5 @@ timeoutMs = 180000
 
 [deployment]
 deploymentTarget = "autoscale"
-run = ["npm", "start"]
+run = ["npm", "run", "start:prod"]
 build = ["npm", "run", "build"]
