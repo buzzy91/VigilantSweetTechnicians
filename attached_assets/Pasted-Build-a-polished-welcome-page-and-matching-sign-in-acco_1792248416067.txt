@@ -1,0 +1,24 @@
+Build a polished welcome page and matching sign-in/account-creation screens for AuraRiseDefence. Match the supplied forensic dashboard’s welcome and sign-in design closely; keep the same visual hierarchy, spacing, colors, and dark, focused feel. Change only the brand details and page copy for this security diagnostic application.
+
+WELCOME PAGE
+- Use a full-height near-black background (#0d1117) with subtle blue and cyan ambient glows.
+- Center the content in a wide, responsive container. Add a slim header with AuraRiseDefence logo and name on the left, and “Sign in” plus a bright blue “Create account” button on the right. Separate the header from the page with a faint border.
+- Arrange the main content in two columns on desktop.
+- On the left, include a small outlined category pill reading "DEVICE SECURITY INTELLIGENCE", a large two-line headline ("Uncover hidden access. / Secure your devices."), and a short supporting paragraph ("Advanced forensic diagnostics and continuous monitoring to verify device safety and eliminate unauthorized remote access."). Use white for the first line of the headline and a blue-to-cyan gradient for the emphasized line.
+- Add two calls to action: a filled blue “Get started” button and a subtle outlined “Sign in to your account” button. Include a small informational disclaimer underneath regarding local session telemetry.
+- On the right, show a dark slate overview panel with a thin low-contrast border and rounded corners. Give it a small uppercase eyebrow ("SYSTEM INTEGRITY"), a concise heading ("Diagnostic Capabilities"), and three stacked feature rows. Each row has a small numbered label, a short title (e.g., Background Process Integrity, Active Data Streams, Remote Mirroring), and one line of description. Finish with a subtle divider and a small security reassurance.
+- Keep the styling restrained and legible: near-black page background, slate panels, muted gray supporting text, white headings, and blue/cyan accents. Avoid a generic white landing-page template.
+
+SIGN-IN AND ACCOUNT CREATION
+- Create dedicated /sign-in and /sign-up routes that visually match the welcome page.
+- Use real Clerk SignIn and SignUp components with customized appearance—not a mock form or locally hard-coded credentials.
+- Center a roughly 440px-wide dark slate auth card on the near-black background. Give it a fine border, rounded corners, and the AuraRiseDefence logo near the top.
+- Include a clear heading and subtitle, social sign-in when configured, a quiet “or” divider, styled email/password fields, a prominent blue Continue button, and a link to switch between signing in and creating an account.
+- Keep all form labels, helper text, placeholders, errors, and links readable against the dark surface.
+- Preserve Clerk’s real session behavior. After authentication, send the user to the /dashboard route. When signed out, keep the welcome page publicly accessible.
+
+RESPONSIVE BEHAVIOR
+- On mobile, keep the header compact, stack the welcome content and overview panel vertically, and let the auth card use the available width with comfortable side padding.
+- Prevent horizontal overflow and keep buttons and fields easy to tap.
+
+Do not copy API keys, passwords, or third-party widget credentials from any reference app.

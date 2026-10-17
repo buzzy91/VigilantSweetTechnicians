@@ -552,6 +552,9 @@
     const body = encodeURIComponent("Hello, I would like more information about my security review.");
     window.location.href = `mailto:aurarisecyber@gmail.com?subject=${subject}&body=${body}`;
   });
+  $("#auth-signout").addEventListener("click", () => {
+    window.parent.postMessage({ type: "aurarise:signout" }, window.location.origin);
+  });
   $("#reset-session").addEventListener("click", () => {
     const confirmed = window.confirm("Start a new check? This will erase the saved answers and browser diagnostics for this app in this browser.");
     if (!confirmed) return;
