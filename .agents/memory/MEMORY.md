@@ -1,0 +1,1 @@
+- [AuraRiseDefence demo scope](aurarise-demo-scope.md) — Step 2 forensics are illustrative; keep the browser-only limitation explicit.

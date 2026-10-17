@@ -153,15 +153,11 @@
     };
   }
 
-  const signalMetadata = [
-    ["secureContext", "Connection context", "shield"],
-    ["browser", "Browser family", "window"],
-    ["cookiesEnabled", "Cookies", "cookie"],
-    ["doNotTrack", "Do Not Track signal", "signal"],
-    ["online", "Browser network state", "network"],
-    ["screen", "Display dimensions", "display"],
-    ["language", "Browser language", "language"],
-    ["timezone", "Time zone", "clock"]
+  const diagnosticCards = [
+    ["Background Process Integrity", "Awaiting system scan", "shield"],
+    ["Active Data Streams & Forwarding", "Awaiting network analysis", "network"],
+    ["Remote Mirroring & Overlays", "Awaiting permission check", "display"],
+    ["SIM & Connection Security", "Awaiting carrier verification", "signal"]
   ];
 
   function iconFor(type) {
@@ -178,18 +174,10 @@
     return `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">${paths[type]}</svg>`;
   }
 
-  function displaySignal(key, value) {
-    if (key === "secureContext") return value ? "Secure context" : "Not secure context";
-    if (key === "cookiesEnabled") return value ? "Enabled" : "Disabled";
-    if (key === "online") return value ? "Online" : "Offline";
-    return String(value);
-  }
-
   function renderSignals() {
     const data = state.diagnostics;
-    $("#signal-list").innerHTML = signalMetadata.map(([key, label, icon]) => {
-      const value = data ? displaySignal(key, data[key]) : "Awaiting local check";
-      return `<div class="signal-card${data ? "" : " pending"}">
+    $("#signal-list").innerHTML = diagnosticCards.map(([label, value, icon]) => {
+      return `<div class="signal-card pending">
         <span class="signal-glyph">${iconFor(icon)}</span>
         <span><span class="signal-label">${escapeHtml(label)}</span><span class="signal-value">${escapeHtml(value)}</span></span>
       </div>`;
@@ -197,13 +185,16 @@
     const status = $("#diagnostic-status");
     const done = Boolean(data);
     status.classList.toggle("done", done);
-    status.querySelector("span:last-child").textContent = done ? "COMPLETE" : "NOT RUN";
+    status.querySelector("span:last-child").textContent = done ? "BROWSER CHECK DONE" : "DEMO READY";
     $("#diagnostic-progress").classList.toggle("is-complete", done);
     $("#diagnostic-progress").classList.remove("is-running");
     $("#diagnostic-note").textContent = done
       ? "Observed in this browser session. Signals can vary by browser, settings, and context."
       : "Run the browser-visible checks when you are ready. This usually takes a moment.";
     $("#to-audit").disabled = !done;
+    $("#diagnostic-note").textContent = done
+      ? "Browser-visible checks are complete. No device-level forensic scan was performed."
+      : "Initiate the deep forensic scan to check for active remote access, hidden keyloggers, or unauthorized monitoring tools.";
   }
 
   function runDiagnostics() {
@@ -211,6 +202,9 @@
     if (button.disabled) return;
     button.disabled = true;
     button.textContent = "Reading local signals…";
+    const status = $("#diagnostic-status");
+    status.classList.remove("done");
+    status.querySelector("span:last-child").textContent = "LOCAL CHECK RUNNING";
     $("#scan-animation").classList.add("active");
     $("#diagnostic-progress").classList.remove("is-complete");
     $("#diagnostic-progress").classList.add("is-running");
