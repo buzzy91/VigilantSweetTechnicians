@@ -288,6 +288,7 @@ h1 {
 .diagnostic-sidebar { display: flex; flex-direction: column; gap: 12px; }
 .status-card { padding: 18px; border: 1px solid var(--line); border-radius: 9px; background: rgba(8, 14, 22, .55); }
 .status-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.status-top.scan-complete { align-items: flex-start; flex-direction: column; gap: 8px; }
 .status-heading { font-size: 11px; font-weight: 700; }
 .status-indicator { display: flex; align-items: center; gap: 7px; color: var(--quiet); font: 9px var(--mono); text-transform: uppercase; }
 .status-dot { width: 6px; height: 6px; background: var(--quiet); border-radius: 50%; }

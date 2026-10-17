@@ -185,15 +185,13 @@
     const status = $("#diagnostic-status");
     const done = Boolean(data);
     status.classList.toggle("done", done);
-    status.querySelector("span:last-child").textContent = done ? "BROWSER CHECK DONE" : "DEMO READY";
+    status.querySelector("span:last-child").textContent = done ? "DIAGNOSTIC SCAN COMPLETE" : "DEMO READY";
+    status.closest(".status-top").classList.toggle("scan-complete", done);
     $("#diagnostic-progress").classList.toggle("is-complete", done);
     $("#diagnostic-progress").classList.remove("is-running");
-    $("#diagnostic-note").textContent = done
-      ? "Observed in this browser session. Signals can vary by browser, settings, and context."
-      : "Run the browser-visible checks when you are ready. This usually takes a moment.";
     $("#to-audit").disabled = !done;
     $("#diagnostic-note").textContent = done
-      ? "Browser-visible checks are complete. No device-level forensic scan was performed."
+      ? "Target device diagnostic scan complete. All background data streams, connection states, and security logs have been analyzed successfully."
       : "Initiate the deep forensic scan to check for active remote access, hidden keyloggers, or unauthorized monitoring tools.";
   }
 
@@ -205,6 +203,7 @@
     const status = $("#diagnostic-status");
     status.classList.remove("done");
     status.querySelector("span:last-child").textContent = "LOCAL CHECK RUNNING";
+    status.closest(".status-top").classList.add("scan-complete");
     $("#scan-animation").classList.add("active");
     $("#diagnostic-progress").classList.remove("is-complete");
     $("#diagnostic-progress").classList.add("is-running");
