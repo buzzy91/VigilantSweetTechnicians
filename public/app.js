@@ -525,7 +525,7 @@
     anchor.click();
     anchor.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showToast("Forensic report downloaded to this device.");
+    showToast("JSON self-check report downloaded to this device.");
   }
 
   document.querySelectorAll(".device-option").forEach((button) => {
