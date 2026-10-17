@@ -489,10 +489,9 @@
   });
   $("#download-report").addEventListener("click", downloadReport);
   $("#edit-audit").addEventListener("click", () => {
-    state.questionIndex = 0;
-    renderQuestion();
-    renderIndex();
-    setStage("audit");
+    const subject = encodeURIComponent("AuraRiseDefence support request");
+    const body = encodeURIComponent("Hello, I would like more information about my security review.");
+    window.location.href = `mailto:aurarisecyber@gmail.com?subject=${subject}&body=${body}`;
   });
   $("#reset-session").addEventListener("click", () => {
     const confirmed = window.confirm("Start a new check? This will erase the saved answers and browser diagnostics for this app in this browser.");
