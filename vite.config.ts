@@ -9,6 +9,17 @@ export default defineConfig({
     port: 5000,
     strictPort: true,
     allowedHosts: true,
+    fs: {
+      deny: [
+        ".env",
+        ".env.*",
+        "*.{crt,pem,key,p12,pfx,cer,der}",
+        ".npmrc",
+        ".yarnrc.yml",
+        "**/.git/**",
+        "**/public/index.html",
+      ],
+    },
   },
   build: {
     outDir: "dist",

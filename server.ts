@@ -29,12 +29,12 @@ app.use((_request, response, next) => {
     "Content-Security-Policy",
     [
       "default-src 'self'",
-      `script-src 'self' ${isProduction ? "" : "'unsafe-inline'"} https://*.clerk.accounts.dev https://*.protect.clerk.com`,
+      `script-src 'self' ${isProduction ? "" : "'unsafe-inline'"} https://*.clerk.accounts.dev https://*.protect.clerk.com https://challenges.cloudflare.com`,
       "worker-src 'self' blob:",
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https://img.clerk.com https://images.clerk.dev",
-      "connect-src 'self' https://*.clerk.accounts.dev https://*.protect.clerk.com https://clerk-telemetry.com ws: wss:",
+      "connect-src 'self' https://*.clerk.accounts.dev https://*.protect.clerk.com:* https://challenges.cloudflare.com https://clerk-telemetry.com ws: wss:",
       "frame-src 'self' https://*.clerk.accounts.dev https://challenges.cloudflare.com",
       "object-src 'none'",
       "base-uri 'self'",
@@ -78,8 +78,30 @@ app.get("/dashboard-content.html", requireAuth, (_request, response) => {
   response.sendFile(path.join(publicDirectory, "index.html"));
 });
 
-// The legacy dashboard remains available as static assets only after its HTML route is protected.
-app.use(express.static(publicDirectory, { index: false }));
+// Only assets are public. Serving the entire directory also exposes encoded index.html paths.
+for (const asset of ["app.js", "styles.css", "favicon.svg", "logo.svg"]) {
+  app.get(`/${asset}`, (_request, response) => {
+    response.sendFile(path.join(publicDirectory, asset));
+  });
+}
+
+// Vite must not expose the protected HTML through its source-file or directory routes.
+app.use((request, response, next) => {
+  let pathname = request.path;
+  try {
+    for (let pass = 0; pass < 3; pass++) {
+      const decoded = decodeURIComponent(pathname);
+      if (decoded === pathname) break;
+      pathname = decoded;
+    }
+  } catch {
+    return response.status(400).send("Invalid path");
+  }
+  if (/(^|\/)public(?:\/|$)/.test(pathname.replace(/\\/g, "/"))) {
+    return response.status(404).send("Not found");
+  }
+  next();
+});
 
 const httpServer = createHttpServer(app);
 

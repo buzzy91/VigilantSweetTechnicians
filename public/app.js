@@ -335,6 +335,7 @@
     if (button.disabled || getDiagnosticPhase() === "running") return;
     state.diagnostics = collectSignals();
     state.diagnosticsStartedAt = Date.now();
+    state.reportGeneratedAt = null;
     persist();
     renderSignals();
     startDiagnosticTimer();
@@ -365,6 +366,8 @@
     container.querySelectorAll(".answer-option").forEach((button) => {
       button.addEventListener("click", () => {
         state.answers[question.id] = Number(button.dataset.answer);
+        state.reportGeneratedAt = null;
+        if (state.stage === "results") setStage("audit");
         persist();
         renderQuestion();
         renderIndex();
@@ -458,7 +461,11 @@
     const findings = getFindings();
     const counts = { high: 0, medium: 0, low: 0, info: 0 };
     findings.forEach((item) => counts[item.severity]++);
-    const score = Math.max(12, Math.round(100 - counts.high * 17 - counts.medium * 8 - counts.info * 2));
+    const answerPenalty = questions.reduce((total, question) => {
+      const answer = state.answers[question.id];
+      return total + (answer === 0 ? 17 : answer === 1 ? 8 : answer === 3 ? 2 : 0);
+    }, 0);
+    const score = Math.max(12, 100 - answerPenalty);
     const summary = counts.high > 0
       ? "A few areas deserve attention."
       : counts.medium > 0
@@ -480,7 +487,7 @@
         <span class="severity ${item.severity}">${item.severity === "info" ? "Info" : item.severity}</span>
         <div><h3 class="finding-title">${escapeHtml(item.title)}</h3><p class="finding-detail">${escapeHtml(item.detail)}</p><div class="finding-source">${escapeHtml(item.source)}</div></div>
       </article>`).join("");
-    state.reportGeneratedAt = new Date().toISOString();
+    if (!state.reportGeneratedAt) state.reportGeneratedAt = new Date().toISOString();
     $("#report-timestamp").textContent = `Generated ${new Date(state.reportGeneratedAt).toLocaleString()} · Device: ${state.device}`;
     persist();
     renderIndex();
