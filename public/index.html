@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <meta name="description" content="A private, evidence-based browser and device security self-check.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>AuraRiseDefence — Device Security Intelligence</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="AuraRiseDefence">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 6v5.2c0 5.1-3.4 8.5-8 10-4.6-1.5-8-4.9-8-10V6l8-3.2Z" stroke="currentColor" stroke-width="1.5"/><path d="m8.5 12.1 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">AuraRiseDefence</div>
+          <span class="brand-subtitle">Device security intelligence</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-note">PRIVATE SELF-CHECK / NO REMOTE SCAN</span>
+        <span class="privacy-pill">Local session</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <div class="eyebrow">Personal security review / v1.0</div>
+          <h1 id="page-title">Know what your browser can tell you.</h1>
+          <p class="page-intro">A focused self-check for the signals available in this browser, paired with the security habits only you can confirm. No remote scanning; answers and diagnostic results are not sent to a server.</p>
+        </div>
+        <div class="session-meta"><span class="pulse" aria-hidden="true"></span><span id="session-state">CHECK READY</span></div>
+      </section>
+
+      <nav class="stepper" aria-label="Security check progress">
+        <div class="step active" data-step="1"><span class="step-number">01</span><span class="step-copy"><span class="step-title">Device</span><span class="step-caption">Choose a profile</span></span></div>
+        <div class="step" data-step="2"><span class="step-number">02</span><span class="step-copy"><span class="step-title">Diagnostics</span><span class="step-caption">Browser-visible signals</span></span></div>
+        <div class="step" data-step="3"><span class="step-number">03</span><span class="step-copy"><span class="step-title">Audit &amp; findings</span><span class="step-caption">Your answers, your report</span></span></div>
+      </nav>
+
+      <section id="device-screen" class="panel" aria-labelledby="device-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="device-heading" class="panel-title">Select the device you are checking</h2>
+            <p class="panel-desc">This helps label your report. It does not change or limit the browser checks.</p>
+          </div>
+          <span class="section-label">STEP 01 / DEVICE CONTEXT</span>
+        </div>
+        <div class="panel-body">
+          <div class="device-grid" role="group" aria-label="Device type">
+            <button class="device-option" type="button" data-device="Computer" aria-pressed="false">
+              <span class="select-mark" aria-hidden="true"></span>
+              <svg class="device-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="device-title">Computer</span><span class="device-detail">Desktop workstation</span>
+            </button>
+            <button class="device-option" type="button" data-device="Laptop" aria-pressed="false">
+              <span class="select-mark" aria-hidden="true"></span>
+              <svg class="device-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="1.8" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 20h19l-1.5-3H4l-1.5 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span class="device-title">Laptop</span><span class="device-detail">Portable computer</span>
+            </button>
+            <button class="device-option" type="button" data-device="Phone" aria-pressed="false">
+              <span class="select-mark" aria-hidden="true"></span>
+              <svg class="device-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M10 5h4M11 18.5h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span class="device-title">Phone</span><span class="device-detail">Mobile device</span>
+            </button>
+            <button class="device-option" type="button" data-device="Tablet" aria-pressed="false">
+              <span class="select-mark" aria-hidden="true"></span>
+              <svg class="device-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="2.5" width="17" height="19" rx="2.2" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="18.3" r=".7" fill="currentColor"/></svg>
+              <span class="device-title">Tablet</span><span class="device-detail">Touch-first device</span>
+            </button>
+          </div>
+          <div class="selection-foot">
+            <p class="microcopy">This is a browser-based self-check, not a malware scan or a certification. Results describe only what this page can observe and what you choose to report.</p>
+            <button id="begin-button" class="btn btn-primary" type="button" disabled>
+              Continue to diagnostics
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="diagnostics-screen" class="panel hidden" aria-labelledby="diagnostics-heading">
+        <div class="panel-header">
+          <div>
+            <h2 id="diagnostics-heading" class="panel-title">Browser diagnostics</h2>
+            <p class="panel-desc">A small set of signals read directly from this browser. Nothing is transmitted or probed remotely.</p>
+          </div>
+          <span class="section-label">STEP 02 / LOCAL OBSERVATIONS</span>
+        </div>
+        <div class="panel-body">
+          <div class="diagnostic-layout">
+            <div>
+              <div id="signal-list" class="signal-list" aria-live="polite"></div>
+            </div>
+            <aside class="diagnostic-sidebar">
+              <div class="status-card">
+                <div class="status-top">
+                  <span class="status-heading">Local check status</span>
+                  <span id="diagnostic-status" class="status-indicator"><i class="status-dot"></i><span>NOT RUN</span></span>
+                </div>
+                <div class="progress-track" aria-label="Diagnostic progress"><div id="diagnostic-progress" class="progress-fill"></div></div>
+                <p id="diagnostic-note" class="status-note">Run the browser-visible checks when you are ready. This usually takes a moment.</p>
+                <div id="scan-animation" class="scan-animation" aria-hidden="true"></div>
+              </div>
+              <div class="status-card">
+                <div class="status-top"><span class="status-heading">Selected device</span><span class="section-label">CONTEXT ONLY</span></div>
+                <span id="selected-device" class="device-summary">Not selected</span>
+              </div>
+              <div class="action-stack">
+                <button id="run-diagnostics" class="btn btn-primary" type="button">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v2m0 8v2M2 8h2m8 0h2M3.8 3.8l1.4 1.4m5.6 5.6 1.4 1.4m0-8.4-1.4 1.4m-5.6 5.6-1.4 1.4M10 8a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+                  Run local checks
+                </button>
+                <button id="to-audit" class="btn btn-secondary" type="button" disabled>Continue to guided audit</button>
+                <button id="back-device" class="btn btn-quiet" type="button">Back to device selection</button>
+              </div>
+            </aside>
+          </div>
+          <div class="notice notice--spaced">
+            <div class="notice-row">
+              <svg class="notice-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.2" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v3.5M8 5.2v.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <span><strong>Limits matter.</strong> Browser APIs cannot verify operating-system patch levels, antivirus health, firewall rules, installed extensions' behavior, or router security. These checks do not attempt to access those areas.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="audit-screen" class="hidden" aria-labelledby="audit-heading">
+        <div class="audit-grid">
+          <div class="panel question-panel">
+            <div class="panel-header">
+              <div>
+                <h2 id="audit-heading" class="panel-title">Guided security audit</h2>
+                <p class="panel-desc">Eight self-reported checks. Choose the answer that best matches what you know.</p>
+              </div>
+              <span class="section-label">STEP 03 / SELF-REPORTED</span>
+            </div>
+            <div class="panel-body">
+              <div id="question-container"></div>
+            </div>
+          </div>
+          <aside class="audit-sidebar">
+            <div class="audit-side-card">
+              <div class="audit-side-title">Audit progress</div>
+              <div id="question-index" class="question-index" aria-label="Eight audit questions"></div>
+            </div>
+            <div class="audit-side-card">
+              <div class="audit-side-title">What this can confirm</div>
+              <ul class="limits-list">
+                <li><strong>Your answers</strong> describe practices you know or recall.</li>
+                <li><strong>Browser signals</strong> are read from this page's current session.</li>
+                <li><strong>Neither source</strong> proves a device is free from compromise.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+        <div id="results-screen" class="panel results-screen hidden" aria-labelledby="results-heading">
+          <div class="panel-header">
+            <div class="findings-head">
+              <div>
+                <h2 id="results-heading" class="panel-title">Evidence-based findings</h2>
+                <p class="panel-desc">Observations from this browser plus your self-reported answers. Read the evidence source and limits with each item.</p>
+              </div>
+            </div>
+            <span class="section-label">LOCAL REPORT / NO VERIFICATION CLAIM</span>
+          </div>
+          <div id="score-overview" class="score-overview"></div>
+          <div id="finding-list" class="finding-list"></div>
+          <div class="report-actions">
+            <p class="report-disclaimer">This report is an informational self-check, not a penetration test, compliance assessment, medical-grade security rating, or guarantee of safety. Findings do not include remote scans.</p>
+            <div class="report-button-group">
+              <button id="download-report" class="btn btn-primary" type="button">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7m0 0 2.5-2.5M8 9.5 5.5 7M3 11v2h10v-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Download JSON report
+              </button>
+              <button id="edit-audit" class="btn btn-secondary" type="button">Review answers</button>
+            </div>
+          </div>
+          <div class="history-row"><span id="report-timestamp">Generated locally</span><span>Stored only in this browser</span></div>
+        </div>
+      </section>
+    </main>
+    <footer class="app-footer">
+      <span>AURARISEDEFENCE / PRIVATE BY DESIGN</span>
+      <span>No account · No upload · No remote probe</span>
+    </footer>
+  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
