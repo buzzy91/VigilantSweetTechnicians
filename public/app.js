@@ -2,54 +2,103 @@
   "use strict";
 
   const STORAGE_KEY = "aurarise-defence-self-check-v1";
+  const AUDIT_VERSION = 2;
   const questions = [
     {
-      id: "updates", title: "Are this device's operating system and browser kept up to date?",
-      description: "Think of the operating system and the browser you are using now. Only you can confirm their update status.",
-      answers: ["Yes, updates install automatically or I check regularly", "I update sometimes, but I am not sure they are current", "No, updates are often delayed or unavailable", "I don't know"],
-      finding: "Device and browser updates", recommendation: "Check the operating system's update settings and the browser's About or update page. Install supported security updates, then restart if prompted."
+      id: "battery", title: "Have you noticed unusual battery drain, device heating, or lagging while the phone is idle?",
+      description: "Unexplained battery loss or background processing can indicate hidden monitoring software or data exfiltration.",
+      answers: [
+        "Yes, severe battery drain or heating occurs frequently when idle",
+        "Sometimes, but it could be normal app usage",
+        "No, battery performance and temperature are normal",
+        "I am not sure"
+      ],
+      finding: "Unusual battery or performance behavior",
+      recommendation: "Review battery usage by app and recent system activity in device settings. Compare with normal use and consult the device maker if the change persists; battery drain or heat alone does not establish monitoring."
     },
     {
-      id: "screenLock", title: "Does this device lock automatically when you step away?",
-      description: "Consider whether a password, PIN, biometric, or other sign-in is required after a short idle period.",
-      answers: ["Yes, it locks automatically and requires sign-in", "It locks, but I am unsure what is required to unlock", "No, or it stays unlocked for a long time", "I don't know"],
-      finding: "Screen lock", recommendation: "Enable automatic screen locking after a short idle period and require sign-in when waking the device."
+      id: "screenActivity", title: "Do your screen settings, apps, or settings menus open or close by themselves?",
+      description: "Remote access tools or overlays can sometimes simulate touch inputs or navigate screens without your control.",
+      answers: [
+        "Yes, I have observed phantom touches or erratic screen behavior",
+        "Occasionally, but I thought it might be a glitchy screen protector",
+        "No, the touch response is entirely normal",
+        "I am not sure"
+      ],
+      finding: "Unexpected screen behavior",
+      recommendation: "Check for a damaged or misaligned screen protector, restart the device, and review accessibility, display-over-other-apps, and remote-access permissions."
     },
     {
-      id: "account", title: "Do important accounts use unique passwords and multi-factor authentication?",
-      description: "Consider your email, financial, and other high-impact accounts. This tool does not inspect passwords or account settings.",
-      answers: ["Yes, unique passwords and multi-factor authentication are in place", "Some important accounts still need attention", "No, passwords are reused or multi-factor is not enabled", "I don't know"],
-      finding: "Account sign-in protection", recommendation: "Prioritize your primary email and financial accounts: use unique passwords stored in a trusted password manager and enable multi-factor authentication where available."
+      id: "unfamiliarApps", title: "Have you found unfamiliar applications, hidden folders, or unknown device administrators installed?",
+      description: "Check your app list and device administration settings for tools you did not download or authorize.",
+      answers: [
+        "Yes, I found unfamiliar apps or active device administrators",
+        "I noticed some system apps I don't recognize, but haven't checked admins",
+        "No, all installed applications are fully verified and trusted",
+        "I am not sure"
+      ],
+      finding: "Unfamiliar applications or administrators",
+      recommendation: "Verify unfamiliar apps and administrator entries in device settings and official vendor documentation. If you confirm something unauthorized, follow the platform's removal guidance and secure important accounts."
     },
     {
-      id: "software", title: "Do you install apps and browser extensions only from sources you trust?",
-      description: "Browser extensions can read sensitive page data depending on permissions. Review what is installed and whether you still need it.",
-      answers: ["Yes, I review the source and permissions", "Mostly, but I have not reviewed installed items recently", "No, I install from sources I cannot verify", "I don't know"],
-      finding: "Software and extension sources", recommendation: "Remove software or extensions you no longer need. Check publisher, source, and requested permissions before installing."
+      id: "connectivity", title: "Do you experience unexpected call drops, strange background static, or data spikes?",
+      description: "Call forwarding or active data streaming can interfere with cellular signals and mobile data usage.",
+      answers: [
+        "Yes, frequent call interference or unusual data spikes occur",
+        "Sometimes, but cellular reception in my area varies",
+        "No, call quality and data usage are consistent",
+        "I am not sure"
+      ],
+      finding: "Call or data-use irregularities",
+      recommendation: "Review per-app data use and call-forwarding settings through device and carrier settings. Ask the carrier about unexplained charges or forwarding; call drops, static, or data changes alone do not prove interception."
     },
     {
-      id: "backup", title: "Do you have a recent backup you could restore?",
-      description: "A backup is most useful when it is recent and separate from the device. This check cannot test whether your backup works.",
-      answers: ["Yes, a recent backup exists and I know how to restore it", "I have a backup, but I am unsure how recent or restorable it is", "No recent backup is available", "I don't know"],
-      finding: "Recoverable backup", recommendation: "Set up a regular backup and periodically confirm that important files can be restored. Keep a copy protected from loss of the original device."
+      id: "physicalAccess", title: "Could anyone else have had physical access to this device while unlocked or unattended?",
+      description: "Physical access is the primary method used to install monitoring software or configure companion syncing tools.",
+      answers: [
+        "Yes, the device has been left unattended or unlocked around others",
+        "Possibly for a brief moment, but it is usually with me",
+        "No, my device is always secured and in my possession",
+        "I am not sure"
+      ],
+      finding: "Physical access exposure",
+      recommendation: "Use a strong unlock method, automatic locking, and separate user accounts where available. Review recent device and account access; physical access alone does not establish that software was installed."
     },
     {
-      id: "wifi", title: "When using public or shared Wi-Fi, do you verify the network and avoid sensitive actions on untrusted connections?",
-      description: "This question is about your practice. The page cannot see which network you are using or assess its security.",
-      answers: ["Yes, I verify the network and use care with sensitive activity", "I take some precautions, but not consistently", "No, I use any available network without checking", "I don't know"],
-      finding: "Public network habits", recommendation: "Verify the network name with the venue, avoid unexpected captive-portal prompts, and use trusted encrypted services. A VPN does not make an untrusted network fully safe."
+      id: "unexpectedActivity", title: "Have you noticed strange push notifications, sudden reboots, or unexpected camera/microphone activity?",
+      description: "Unauthorized recording indicators or sudden reboots can point to active remote diagnostics or session mirroring.",
+      answers: [
+        "Yes, frequent unexpected reboots or indicator lights",
+        "The phone restarts occasionally, but nothing obvious",
+        "No, the device behaves normally",
+        "I am not sure"
+      ],
+      finding: "Unexpected device activity",
+      recommendation: "Review camera and microphone access in the operating system's privacy dashboard. Reboots and indicator lights can have ordinary causes; install updates and seek trusted device support if unusual behavior persists."
     },
     {
-      id: "permissions", title: "Have you reviewed app and browser permissions for camera, microphone, location, and notifications?",
-      description: "Review permissions in your device settings and browser site settings. This page does not read your permission list.",
-      answers: ["Yes, I review and remove permissions I do not need", "I have not reviewed them recently", "No, I usually allow requests without checking", "I don't know"],
-      finding: "App and site permissions", recommendation: "Review permissions in operating-system and browser settings. Revoke access that is no longer needed, especially for sites you do not recognize."
+      id: "accountDevices", title: "Are your cloud accounts (iCloud or Google) sharing data or backing up to an unfamiliar device?",
+      description: "Review your linked devices and backup destinations in your main account settings.",
+      answers: [
+        "Yes, I found unrecognized linked devices or backup shares",
+        "I haven't checked my account linking recently",
+        "No, only my personal devices are linked",
+        "I am not sure"
+      ],
+      finding: "Unrecognized cloud devices or backups",
+      recommendation: "Review signed-in devices, account sessions, location sharing, and backup destinations in official account settings. Remove unfamiliar sessions, change your password from a trusted device, and enable multi-factor authentication if you verify unknown access."
     },
     {
-      id: "physical", title: "Can other people access this device or its unlocked screen without your permission?",
-      description: "Think about shared accounts, unattended devices, and who can access the physical device.",
-      answers: ["Access is limited and the device is secured when unattended", "The device is shared, but access is partly controlled", "Others can access it or it is often left unlocked", "I don't know"],
-      finding: "Physical and shared access", recommendation: "Use separate user accounts where possible, require a sign-in to unlock, and lock the device before leaving it unattended."
+      id: "sharing", title: "Do you suspect your location or text messages are being viewed or mirrored in real time?",
+      description: "Consider whether someone seems to know information they shouldn't have access to.",
+      answers: [
+        "Yes, specific private information has been referenced without my telling them",
+        "I have my suspicions, but no concrete proof yet",
+        "No reason to suspect real-time monitoring",
+        "I am not sure"
+      ],
+      finding: "Location or message sharing concerns",
+      recommendation: "Check location-sharing, linked messaging devices, and account sessions in official settings. Treat suspicions alone as unverified; secure accounts and seek trusted support if you confirm unauthorized access."
     }
   ];
 
@@ -59,7 +108,8 @@
     diagnostics: null,
     answers: {},
     questionIndex: 0,
-    reportGeneratedAt: null
+    reportGeneratedAt: null,
+    auditVersion: AUDIT_VERSION
   };
 
   const $ = (selector) => document.querySelector(selector);
@@ -84,9 +134,23 @@
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (!saved || typeof saved !== "object") return;
       if (["Computer", "Laptop", "Phone", "Tablet"].includes(saved.device)) state.device = saved.device;
-      if (["device", "diagnostics", "audit", "results"].includes(saved.stage)) state.stage = saved.stage;
       if (saved.diagnostics && typeof saved.diagnostics === "object") state.diagnostics = saved.diagnostics;
-      if (saved.answers && typeof saved.answers === "object") state.answers = saved.answers;
+      if (saved.auditVersion !== AUDIT_VERSION) {
+        state.stage = state.device && state.diagnostics ? "diagnostics" : "device";
+        state.answers = {};
+        state.questionIndex = 0;
+        state.reportGeneratedAt = null;
+        return;
+      }
+      if (["device", "diagnostics", "audit", "results"].includes(saved.stage)) state.stage = saved.stage;
+      if (saved.answers && typeof saved.answers === "object") {
+        questions.forEach((question) => {
+          const answer = saved.answers[question.id];
+          if (Number.isInteger(answer) && answer >= 0 && answer < question.answers.length) {
+            state.answers[question.id] = answer;
+          }
+        });
+      }
       if (Number.isInteger(saved.questionIndex)) state.questionIndex = Math.max(0, Math.min(7, saved.questionIndex));
       if (typeof saved.reportGeneratedAt === "string") state.reportGeneratedAt = saved.reportGeneratedAt;
     } catch (_) { /* Ignore malformed or unavailable local state. */ }
@@ -222,9 +286,10 @@
     const index = state.questionIndex;
     const question = questions[index];
     const selected = state.answers[question.id];
+    const answeredCount = questions.filter((item) => state.answers[item.id] !== undefined).length;
     const container = $("#question-container");
     container.innerHTML = `
-      <div class="question-meta"><span class="question-count">QUESTION ${String(index + 1).padStart(2, "0")} / 08</span><span class="question-progress">${Object.keys(state.answers).length} of 8 answered</span></div>
+      <div class="question-meta"><span class="question-count">QUESTION ${String(index + 1).padStart(2, "0")} / 08</span><span class="question-progress">${answeredCount} of 8 answered</span></div>
       <h3 class="question-title">${escapeHtml(question.title)}</h3>
       <p class="question-description">${escapeHtml(question.description)}</p>
       <div class="answer-options" role="group" aria-label="Answer options">${question.answers.map((answer, answerIndex) =>
@@ -312,12 +377,14 @@
       const answerIndex = state.answers[question.id];
       if (answerIndex === undefined) return;
       const answer = question.answers[answerIndex];
-      const severity = answerIndex === 0 ? "low" : answerIndex === 1 ? "medium" : answerIndex === 2 ? "high" : "info";
+      const severity = answerIndex === 0 ? "high" : answerIndex === 1 ? "medium" : answerIndex === 2 ? "low" : "info";
       const detail = answerIndex === 0
-        ? `You reported: “${answer}.” This is self-reported and has not been independently verified.`
+        ? `You reported: “${answer}.” This is self-reported and not proof of spyware or compromise. ${question.recommendation}`
         : answerIndex === 3
-          ? `You reported: “${answer}.” The status is unknown, so this check cannot confirm the practice is in place.`
-          : `You reported: “${answer}.” ${question.recommendation}`;
+          ? `You reported: “${answer}.” The status is unknown and has not been independently verified.`
+          : answerIndex === 1
+            ? `You reported: “${answer}.” This is self-reported and not proof of spyware or compromise. ${question.recommendation}`
+            : `You reported: “${answer}.” This favorable response is self-reported and is not an independent verification.`;
       findings.push({
         severity,
         title: question.finding,

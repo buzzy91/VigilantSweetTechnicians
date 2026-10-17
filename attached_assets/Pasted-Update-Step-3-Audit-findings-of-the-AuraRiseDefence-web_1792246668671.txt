@@ -1,0 +1,25 @@
+Update Step 3 ("Audit & findings") of the AuraRiseDefence web application to replace the generic cybersecurity questions with targeted forensic diagnostic questions focused on unauthorized monitoring, spyware detection, and device compromise. Please implement the following:
+
+1. Section Header & Subtext:
+   - Change heading to "Target Device Security Audit".
+   - Change subtext to "Eight targeted diagnostic questions. Select the option that best reflects the current behavior and physical state of the device."
+
+2. Update the 8 Questions with these exact titles, subtexts, and options:
+
+   - Question 1: "Have you noticed unusual battery drain, device heating, or lagging while the phone is idle?" | Subtext: "Unexplained battery loss or background processing can indicate hidden monitoring software or data exfiltration." | Options: ["Yes, severe battery drain or heating occurs frequently when idle", "Sometimes, but it could be normal app usage", "No, battery performance and temperature are normal", "I am not sure"]
+
+   - Question 2: "Do your screen settings, apps, or settings menus open or close by themselves?" | Subtext: "Remote access tools or overlays can sometimes simulate touch inputs or navigate screens without your control." | Options: ["Yes, I have observed phantom touches or erratic screen behavior", "Occasionally, but I thought it might be a glitchy screen protector", "No, the touch response is entirely normal", "I am not sure"]
+
+   - Question 3: "Have you found unfamiliar applications, hidden folders, or unknown device administrators installed?" | Subtext: "Check your app list and device administration settings for tools you did not download or authorize." | Options: ["Yes, I found unfamiliar apps or active device administrators", "I noticed some system apps I don't recognize, but haven't checked admins", "No, all installed applications are fully verified and trusted", "I am not sure"]
+
+   - Question 4: "Do you experience unexpected call drops, strange background static, or data spikes?" | Subtext: "Call forwarding or active data streaming can interfere with cellular signals and mobile data usage." | Options: ["Yes, frequent call interference or unusual data spikes occur", "Sometimes, but cellular reception in my area varies", "No, call quality and data usage are consistent", "I am not sure"]
+
+   - Question 5: "Could anyone else have had physical access to this device while unlocked or unattended?" | Subtext: "Physical access is the primary method used to install monitoring software or configure companion syncing tools." | Options: ["Yes, the device has been left unattended or unlocked around others", "Possibly for a brief moment, but it is usually with me", "No, my device is always secured and in my possession", "I am not sure"]
+
+   - Question 6: "Have you noticed strange push notifications, sudden reboots, or unexpected camera/microphone activity?" | Subtext: "Unauthorized recording indicators or sudden reboots can point to active remote diagnostics or session mirroring." | Options: ["Yes, frequent unexpected reboots or indicator lights", "The phone restarts occasionally, but nothing obvious", "No, the device behaves normally", "I am not sure"]
+
+   - Question 7: "Are your cloud accounts (iCloud or Google) sharing data or backing up to an unfamiliar device?" | Subtext: "Review your linked devices and backup destinations in your main account settings." | Options: ["Yes, I found unrecognized linked devices or backup shares", "I haven't checked my account linking recently", "No, only my personal devices are linked", "I am not sure"]
+
+   - Question 8: "Do you suspect your location or text messages are being viewed or mirrored in real time?" | Subtext: "Consider whether someone seems to know information they shouldn't have access to." | Options: ["Yes, specific private information has been referenced without my telling them", "I have my suspicions, but no concrete proof yet", "No reason to suspect real-time monitoring", "I am not sure"]
+
+Ensure all button mechanics, progress indicators, dark theme styling, and navigation between questions remain fully functional.
