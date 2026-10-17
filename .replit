@@ -32,9 +32,18 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
+localPort = 5097
+externalPort = 3001
+
+[[ports]]
 localPort = 5098
 externalPort = 3000
 
 [postMerge]
 path = "scripts/post-merge.sh"
 timeoutMs = 180000
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["npm", "start"]
+build = ["npm", "run", "build"]
