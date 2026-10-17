@@ -495,7 +495,7 @@
 
   function createReport() {
     const report = {
-      product: "AuraRiseDefence Device Security Intelligence",
+      product: "AuraRise Cyber Defense Device Security Intelligence",
       reportVersion: "1.0",
       generatedAt: state.reportGeneratedAt || new Date().toISOString(),
       deviceContext: state.device,
@@ -527,7 +527,7 @@
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = `aurarise-security-self-check-${new Date().toISOString().slice(0, 10)}.json`;
+    anchor.download = `aurarise-cyber-defense-security-self-check-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.append(anchor);
     anchor.click();
     anchor.remove();
@@ -555,7 +555,7 @@
   });
   $("#download-report").addEventListener("click", downloadReport);
   $("#edit-audit").addEventListener("click", () => {
-    const subject = encodeURIComponent("AuraRiseDefence support request");
+    const subject = encodeURIComponent("AuraRise Cyber Defense support request");
     const body = encodeURIComponent("Hello, I would like more information about my security review.");
     window.location.href = `mailto:aurarisecyber@gmail.com?subject=${subject}&body=${body}`;
   });
