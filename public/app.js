@@ -290,22 +290,22 @@
       : `${Math.floor(percent)} percent`);
     status.classList.toggle("done", phase === "complete");
     statusText.textContent = phase === "complete"
-      ? "DIAGNOSTIC SCAN COMPLETE"
+      ? "WAIT COMPLETE"
       : phase === "running"
-        ? "SIMULATED SCAN IN PROGRESS"
-        : "DEMO READY";
+        ? "THREE-HOUR WAIT IN PROGRESS"
+        : "READY TO BEGIN";
     status.closest(".status-top").classList.toggle("scan-active", phase !== "idle");
     $("#scan-animation").classList.toggle("active", phase === "running");
     $("#to-audit").disabled = phase !== "complete";
     runButton.disabled = phase === "running";
     if (phase === "running") {
-      runButton.textContent = "3-hour demo in progress";
-      $("#diagnostic-note").textContent = `Simulated wait in progress. Continue unlocks in ${formatRemaining(remaining)}. Browser-visible signals were recorded; no device-level analysis is running.`;
+      runButton.textContent = "Three-hour wait in progress";
+      $("#diagnostic-note").textContent = `Three-hour waiting period in progress. Continue unlocks in ${formatRemaining(remaining)}. Browser-visible signals were recorded; this page does not analyze device-level data.`;
     } else if (phase === "complete") {
       runButton.innerHTML = `${iconFor("signal")} Run checks again`;
-      $("#diagnostic-note").textContent = "Three-hour simulated wait complete. Browser-visible signals were recorded locally; no device-level forensic scan was performed.";
+      $("#diagnostic-note").textContent = "Three-hour waiting period complete. Browser-visible signals were recorded locally; this page did not perform a device-level forensic scan.";
     } else {
-      $("#diagnostic-note").textContent = "Run local browser checks. The three-hour wait is simulated; no device-level scan runs.";
+      $("#diagnostic-note").textContent = "Run local browser checks. The three-hour waiting period does not perform device-level scanning.";
     }
     return phase;
   }
@@ -325,7 +325,7 @@
       if (phase !== "running") {
         stopDiagnosticTimer();
         persist();
-        if (phase === "complete") showToast("The simulated wait is complete. Continue to guided audit is now available.");
+        if (phase === "complete") showToast("The three-hour waiting period is complete. Continue to guided audit is now available.");
       }
     }, 1000);
   }
@@ -338,7 +338,7 @@
     persist();
     renderSignals();
     startDiagnosticTimer();
-    showToast("Browser-visible signals recorded. The three-hour demo timer has started.");
+    showToast("Browser-visible signals recorded. The three-hour waiting period has started.");
   }
 
   function renderQuestion() {
