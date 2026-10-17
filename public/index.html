@@ -103,8 +103,8 @@
                   <span class="status-heading">Diagnostic Scan Status</span>
                   <span id="diagnostic-status" class="status-indicator"><i class="status-dot"></i><span>DEMO READY</span></span>
                 </div>
-                <div class="progress-track" aria-label="Browser check progress"><div id="diagnostic-progress" class="progress-fill"></div></div>
-                <p id="diagnostic-note" class="status-note">Initiate the deep forensic scan to check for active remote access, hidden keyloggers, or unauthorized monitoring tools.</p>
+                <progress id="diagnostic-progress" class="diagnostic-progress" max="100" value="0" aria-label="Three-hour simulated diagnostic progress">0%</progress>
+                <p id="diagnostic-note" class="status-note">Run local browser checks. The three-hour wait is simulated; no device-level scan runs.</p>
                 <div id="scan-animation" class="scan-animation" aria-hidden="true"></div>
               </div>
               <div class="status-card">

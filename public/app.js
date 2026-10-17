@@ -3,6 +3,7 @@
 
   const STORAGE_KEY = "aurarise-defence-self-check-v1";
   const AUDIT_VERSION = 2;
+  const DIAGNOSTIC_DURATION_MS = 3 * 60 * 60 * 1000;
   const questions = [
     {
       id: "battery", title: "Have you noticed unusual battery drain, device heating, or lagging while the phone is idle?",
@@ -106,6 +107,7 @@
     device: null,
     stage: "device",
     diagnostics: null,
+    diagnosticsStartedAt: null,
     answers: {},
     questionIndex: 0,
     reportGeneratedAt: null,
@@ -118,6 +120,7 @@
   const auditScreen = $("#audit-screen");
   const resultsScreen = $("#results-screen");
   let toastTimer;
+  let diagnosticInterval = null;
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (char) => ({
@@ -135,6 +138,7 @@
       if (!saved || typeof saved !== "object") return;
       if (["Computer", "Laptop", "Phone", "Tablet"].includes(saved.device)) state.device = saved.device;
       if (saved.diagnostics && typeof saved.diagnostics === "object") state.diagnostics = saved.diagnostics;
+      if (Number.isFinite(saved.diagnosticsStartedAt)) state.diagnosticsStartedAt = saved.diagnosticsStartedAt;
       if (saved.auditVersion !== AUDIT_VERSION) {
         state.stage = state.device && state.diagnostics ? "diagnostics" : "device";
         state.answers = {};
@@ -153,6 +157,13 @@
       }
       if (Number.isInteger(saved.questionIndex)) state.questionIndex = Math.max(0, Math.min(7, saved.questionIndex));
       if (typeof saved.reportGeneratedAt === "string") state.reportGeneratedAt = saved.reportGeneratedAt;
+      if (
+        state.diagnostics &&
+        !Number.isFinite(saved.diagnosticsStartedAt) &&
+        (saved.stage === "audit" || saved.stage === "results")
+      ) {
+        state.stage = "diagnostics";
+      }
     } catch (_) { /* Ignore malformed or unavailable local state. */ }
   }
 
@@ -239,47 +250,95 @@
   }
 
   function renderSignals() {
-    const data = state.diagnostics;
     $("#signal-list").innerHTML = diagnosticCards.map(([label, value, icon]) => {
       return `<div class="signal-card pending">
         <span class="signal-glyph">${iconFor(icon)}</span>
         <span><span class="signal-label">${escapeHtml(label)}</span><span class="signal-value">${escapeHtml(value)}</span></span>
       </div>`;
     }).join("");
+    updateDiagnosticStatus();
+  }
+
+  function getDiagnosticPhase() {
+    if (!state.diagnostics || !Number.isFinite(state.diagnosticsStartedAt)) return "idle";
+    return Date.now() - state.diagnosticsStartedAt >= DIAGNOSTIC_DURATION_MS ? "complete" : "running";
+  }
+
+  function formatRemaining(milliseconds) {
+    const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    return `${hours}h ${minutes}m ${seconds}s`;
+  }
+
+  function updateDiagnosticStatus() {
+    const phase = getDiagnosticPhase();
     const status = $("#diagnostic-status");
-    const done = Boolean(data);
-    status.classList.toggle("done", done);
-    status.querySelector("span:last-child").textContent = done ? "DIAGNOSTIC SCAN COMPLETE" : "DEMO READY";
-    status.closest(".status-top").classList.toggle("scan-complete", done);
-    $("#diagnostic-progress").classList.toggle("is-complete", done);
-    $("#diagnostic-progress").classList.remove("is-running");
-    $("#to-audit").disabled = !done;
-    $("#diagnostic-note").textContent = done
-      ? "Target device diagnostic scan complete. All background data streams, connection states, and security logs have been analyzed successfully."
-      : "Initiate the deep forensic scan to check for active remote access, hidden keyloggers, or unauthorized monitoring tools.";
+    const statusText = status.querySelector("span:last-child");
+    const progress = $("#diagnostic-progress");
+    const runButton = $("#run-diagnostics");
+    const elapsed = state.diagnosticsStartedAt === null
+      ? 0
+      : Math.max(0, Date.now() - state.diagnosticsStartedAt);
+    const remaining = Math.max(0, DIAGNOSTIC_DURATION_MS - elapsed);
+    const percent = phase === "complete" ? 100 : phase === "running" ? Math.min(99.9, (elapsed / DIAGNOSTIC_DURATION_MS) * 100) : 0;
+
+    progress.value = percent;
+    progress.setAttribute("aria-valuetext", phase === "running"
+      ? `${Math.floor(percent)} percent; ${formatRemaining(remaining)} remaining`
+      : `${Math.floor(percent)} percent`);
+    status.classList.toggle("done", phase === "complete");
+    statusText.textContent = phase === "complete"
+      ? "DIAGNOSTIC SCAN COMPLETE"
+      : phase === "running"
+        ? "SIMULATED SCAN IN PROGRESS"
+        : "DEMO READY";
+    status.closest(".status-top").classList.toggle("scan-active", phase !== "idle");
+    $("#scan-animation").classList.toggle("active", phase === "running");
+    $("#to-audit").disabled = phase !== "complete";
+    runButton.disabled = phase === "running";
+    if (phase === "running") {
+      runButton.textContent = "3-hour demo in progress";
+      $("#diagnostic-note").textContent = `Simulated wait in progress. Continue unlocks in ${formatRemaining(remaining)}. Browser-visible signals were recorded; no device-level analysis is running.`;
+    } else if (phase === "complete") {
+      runButton.innerHTML = `${iconFor("signal")} Run checks again`;
+      $("#diagnostic-note").textContent = "Three-hour simulated wait complete. Browser-visible signals were recorded locally; no device-level forensic scan was performed.";
+    } else {
+      $("#diagnostic-note").textContent = "Run local browser checks. The three-hour wait is simulated; no device-level scan runs.";
+    }
+    return phase;
+  }
+
+  function stopDiagnosticTimer() {
+    if (diagnosticInterval !== null) {
+      window.clearInterval(diagnosticInterval);
+      diagnosticInterval = null;
+    }
+  }
+
+  function startDiagnosticTimer() {
+    stopDiagnosticTimer();
+    if (getDiagnosticPhase() !== "running") return;
+    diagnosticInterval = window.setInterval(() => {
+      const phase = updateDiagnosticStatus();
+      if (phase !== "running") {
+        stopDiagnosticTimer();
+        persist();
+        if (phase === "complete") showToast("The simulated wait is complete. Continue to guided audit is now available.");
+      }
+    }, 1000);
   }
 
   function runDiagnostics() {
     const button = $("#run-diagnostics");
-    if (button.disabled) return;
-    button.disabled = true;
-    button.textContent = "Reading local signals…";
-    const status = $("#diagnostic-status");
-    status.classList.remove("done");
-    status.querySelector("span:last-child").textContent = "LOCAL CHECK RUNNING";
-    status.closest(".status-top").classList.add("scan-complete");
-    $("#scan-animation").classList.add("active");
-    $("#diagnostic-progress").classList.remove("is-complete");
-    $("#diagnostic-progress").classList.add("is-running");
-    setTimeout(() => {
-      state.diagnostics = collectSignals();
-      persist();
-      renderSignals();
-      $("#scan-animation").classList.remove("active");
-      button.disabled = false;
-      button.innerHTML = `${iconFor("signal")} Run checks again`;
-      showToast("Browser-visible signals recorded locally.");
-    }, 650);
+    if (button.disabled || getDiagnosticPhase() === "running") return;
+    state.diagnostics = collectSignals();
+    state.diagnosticsStartedAt = Date.now();
+    persist();
+    renderSignals();
+    startDiagnosticTimer();
+    showToast("Browser-visible signals recorded. The three-hour demo timer has started.");
   }
 
   function renderQuestion() {
@@ -481,7 +540,7 @@
   $("#run-diagnostics").addEventListener("click", runDiagnostics);
   $("#back-device").addEventListener("click", () => setStage("device"));
   $("#to-audit").addEventListener("click", () => {
-    if (!state.diagnostics) return;
+    if (getDiagnosticPhase() !== "complete") return;
     state.questionIndex = 0;
     renderQuestion();
     renderIndex();
@@ -518,4 +577,16 @@
   } else {
     setStage("device");
   }
+
+  if (getDiagnosticPhase() === "running") startDiagnosticTimer();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    const phase = updateDiagnosticStatus();
+    if (phase === "running") {
+      startDiagnosticTimer();
+    } else {
+      stopDiagnosticTimer();
+      if (phase === "complete") persist();
+    }
+  });
 })();
