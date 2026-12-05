@@ -4,7 +4,7 @@ import App from "./App";
 import "./index.css";
 
 const rootElement = document.getElementById("root");
-if (!rootElement) throw new Error("AuraRise Cyber Defense root element is missing.");
+if (!rootElement) throw new Error("Xeus Cyber Defense root element is missing.");
 
 createRoot(rootElement).render(
   <React.StrictMode>

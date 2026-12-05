@@ -2,6 +2,6 @@
   <rect x="1" y="4" width="36" height="36" rx="10" fill="#132235" stroke="#4786B5"/>
   <path d="M19 10.3 28 14v5.8c0 5.7-3.8 9.5-9 11.2-5.2-1.7-9-5.5-9-11.2V14l9-3.7Z" stroke="#91D9FF" stroke-width="1.5"/>
   <path d="m15.1 19.9 2.5 2.5 5.4-5.6" stroke="#91D9FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="48" y="22" fill="#E7F0FA" font-family="Arial, sans-serif" font-size="16" font-weight="700">AuraRise Cyber Defense</text>
+  <text x="48" y="22" fill="#E7F0FA" font-family="Arial, sans-serif" font-size="16" font-weight="700">Xeus Cyber Defense</text>
   <text x="49" y="35" fill="#8297AD" font-family="Arial, sans-serif" font-size="8" letter-spacing="1.1">DEVICE SECURITY INTELLIGENCE</text>
 </svg>

@@ -62,7 +62,7 @@ app.use(
 app.get("/health", (_request, response) => {
   response.json({
     status: "ok",
-    service: "AuraRise Cyber Defense Device Security Intelligence",
+    service: "Xeus Cyber Defense Device Security Intelligence",
   });
 });
 
@@ -127,5 +127,5 @@ if (isProduction) {
 }
 
 httpServer.listen(port, "0.0.0.0", () => {
-  console.log(`AuraRise Cyber Defense is listening on 0.0.0.0:${port}`);
+  console.log(`Xeus Cyber Defense is listening on 0.0.0.0:${port}`);
 });

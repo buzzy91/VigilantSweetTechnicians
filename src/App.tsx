@@ -129,7 +129,7 @@ function WelcomePage() {
       <header className="welcome-header">
         <a className="brand-lockup" href={basePath || "/"}>
           <BrandMark />
-          <span><span className="brand-word">AuraRise Cyber Defense</span><span className="brand-caption">Device security intelligence</span></span>
+          <span><span className="brand-word">Xeus Cyber Defense</span><span className="brand-caption">Device security intelligence</span></span>
         </a>
         <div className="header-actions">
           <span className="header-note">PRIVATE SELF-CHECK / NO REMOTE SCAN</span>
@@ -181,7 +181,7 @@ function WelcomePage() {
           </div>
         </aside>
       </main>
-      <footer className="welcome-footer"><span>AURARISE CYBER DEFENSE / PRIVATE BY DESIGN</span><span>Browser-visible signals · Self-reported answers · Stored locally</span></footer>
+      <footer className="welcome-footer"><span>XEUS CYBER DEFENSE / PRIVATE BY DESIGN</span><span>Browser-visible signals · Self-reported answers · Stored locally</span></footer>
     </div>
   );
 }
@@ -218,7 +218,7 @@ function DashboardRoute() {
 
   return (
     <>
-      <Show when="signed-in"><iframe className="dashboard-frame" title="AuraRise Cyber Defense security self-check" src={`${basePath}/dashboard-content.html`} /></Show>
+      <Show when="signed-in"><iframe className="dashboard-frame" title="Xeus Cyber Defense security self-check" src={`${basePath}/dashboard-content.html`} /></Show>
       <Show when="signed-out"><Redirect to="/" /></Show>
     </>
   );
